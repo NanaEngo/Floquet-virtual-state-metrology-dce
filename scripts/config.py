@@ -89,10 +89,16 @@ class QubitCoherenceBenchmarkConfig:
         rate_convention: Normalization convention for the active rates.
     """
 
-    T1_us: float = 30.0
-    Tphi_us: float = 5.0
+    # Values computed for the flux qubit of this study by
+    # scripts/qubit_coherence_benchmarks.py at omega01/2pi = 6.162 GHz, with a
+    # 1/f flux-noise amplitude A_Phi = 1e-6 Phi_0 and a dielectric quality
+    # factor Q = 1e6 at a bias 0.01 Phi_0 from the degeneracy point.  T1 is
+    # derived as Q / omega01 (an upper bound without junction participation);
+    # Tphi is diagonalized by scqubits from the flux-noise spectral density.
+    T1_us: float = 25.828
+    Tphi_us: float = 111.394
     reference_frequency_GHz: float = 6.0
-    benchmark_label: str = "conservative transmon-like coherence benchmark"
+    benchmark_label: str = "flux-qubit coherence computed for this circuit"
     current_record_t1_max_ms: float = 1.68
     literature_status: str = (
         "verified direct primary source for T1 up to 1.68 ms; no full range claim"
@@ -710,7 +716,10 @@ class DickeLossExtensionConfig:
         resources: Bounded per-row HPC profile.
     """
 
-    cavity_truncations: tuple[int, ...] = (16, 20, 24)
+    # The 28-dimensional rung was added on 2026-11-18: the retention was still
+    # falling at the third base, so one further base is computed to test whether
+    # the tail is bounded by computed values rather than by extrapolation.
+    cavity_truncations: tuple[int, ...] = (16, 20, 24, 28)
     kappa_values: tuple[float, ...] = (0.0, 1.0e-2, 4.1e-2)
     n_qubits: int = 32
     eta: float = 1.15

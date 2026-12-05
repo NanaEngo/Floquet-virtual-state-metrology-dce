@@ -129,7 +129,7 @@ def configure_style() -> None:
         plt.style.use(["science", "nature", "no-latex"])
     except ImportError:
         plt.style.use("seaborn-v0_8-whitegrid")
-    plt.rcParams.update({"font.size": 9, "axes.labelsize": 10, "legend.fontsize": 7.5, "xtick.labelsize": 8, "ytick.labelsize": 8})
+    plt.rcParams.update({"font.size": 9, "axes.labelsize": 10, "legend.fontsize": 7.5, "xtick.labelsize": 8, "ytick.labelsize": 8, "pdf.fonttype": 42, "mathtext.fontset": "stix", "ps.fonttype": 42})
 
 
 def regenerate(config: RoundedDCEFigureConfig, output_dir: Path) -> None:
@@ -145,13 +145,13 @@ def regenerate(config: RoundedDCEFigureConfig, output_dir: Path) -> None:
     fig, (qfi_axis, photon_axis) = plt.subplots(1, 2, figsize=(7.2, 3.0), sharex=True, constrained_layout=True)
     qfi_axis.plot(periods, qfi, color="C0", linewidth=1.15)
     qfi_axis.set_yscale("symlog", linthresh=10.0)
-    qfi_axis.set_xlabel("Drive periods")
+    qfi_axis.set_xlabel("Drive periods ($t/T$)")
     qfi_axis.set_ylabel(r"QFI ($\times$ coherent baseline)")
     qfi_axis.set_title("(a) QFI")
     qfi_axis.set_xlim(float(periods[0]), float(periods[-1]))
     photon_axis.plot(periods, photons, color="C1", linewidth=1.15)
-    photon_axis.set_xlabel("Drive periods")
-    photon_axis.set_ylabel(r"Photon number $\langle a^\dagger a \rangle$")
+    photon_axis.set_xlabel("Drive periods ($t/T$)")
+    photon_axis.set_ylabel(r"Photon number $\langle a^\dagger a \rangle$ (photons)")
     photon_axis.set_title("(b) Intracavity photons")
     pdf_path = output_dir / "figB_dce_oscillations.pdf"
     png_path = output_dir / "figB_dce_oscillations.png"

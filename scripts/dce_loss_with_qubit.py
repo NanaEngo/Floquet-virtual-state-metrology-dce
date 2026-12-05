@@ -31,6 +31,17 @@ N_CAV = 20
 T_D = 2 * np.pi / WD
 T_MAX = 40 * T_D
 DELTA = 0.001
+
+# Same declared tolerance as dce_loss_adjusted_qfi: the QFI is 8(1-sqrt(F))/delta**2
+# with delta = 1e-3, which the qutip defaults (atol 1e-8, rtol 1e-6) do not resolve.
+SOLVER_OPTIONS = {
+    "atol": 1.0e-10,
+    "rtol": 1.0e-8,
+    "method": "adams",
+    "nsteps": 100000,
+    "store_states": True,
+    "progress_bar": "",
+}
 COHERENCE = DEFAULT_QUBIT_COHERENCE
 GAMMA_T1, GAMMA_TPHI = COHERENCE.simulation_rates()
 
@@ -89,8 +100,12 @@ def compute_qfi_with_qubit_loss(kappa_rel, gamma_rel, gamma_phi_rel, n_steps=500
     H_d = build_H(ETA + DELTA)
 
     tlist = np.linspace(0, T_MAX, n_steps)
-    r0 = qt.mesolve(H_0, psi0, tlist, c_ops=c_ops, e_ops=[], args={})
-    rd = qt.mesolve(H_d, psi0, tlist, c_ops=c_ops, e_ops=[], args={})
+    r0 = qt.mesolve(
+        H_0, psi0, tlist, c_ops=c_ops, e_ops=[], args={}, options=SOLVER_OPTIONS
+    )
+    rd = qt.mesolve(
+        H_d, psi0, tlist, c_ops=c_ops, e_ops=[], args={}, options=SOLVER_OPTIONS
+    )
 
     qfi = np.zeros(n_steps)
     is_pure = (kappa_rel == 0 and gamma_rel == 0 and gamma_phi_rel == 0)
@@ -213,7 +228,7 @@ def main():
             "background_citation_key": COHERENCE.background_citation_key,
         },
         "method": "Lindblad master equation with combined cavity loss (sqrt(kappa) a), qubit relaxation (sqrt(gamma) sigma-), and pure dephasing (sqrt(gamma_phi/2) sigma_z). Mixed-state QFI via Uhlmann fidelity (sqrtm) for non-pure states.",
-        "note": "The CPW reference is approximately 248 MHz, while the normalized simulation point kappa/wc=0.041 at wc/2pi=6 GHz corresponds to 246 MHz. T1=30 us and T_phi=5 us are deliberately conservative benchmark assumptions, not state-of-the-art claims. A 2025 primary source records transmon T1 up to 1.68 ms. The active qubit rates are now computed literally from the declared SI times and angular cavity frequency; the resulting rows are a conservative coherence benchmark, not a record-device prediction. Adding qubit dissipation is evaluated together with cavity loss in the Lindblad model.",
+        "note": "The CPW reference is approximately 248 MHz, while the normalized simulation point kappa/wc=0.041 at wc/2pi=6 GHz corresponds to 246 MHz. T1=25.8 us and T_phi=111 us are computed for the flux qubit of this circuit by scripts/qubit_coherence_benchmarks.py (Q/omega01 bound at Q=1e6; 1/f flux noise with A_Phi=1e-6 Phi_0 at 0.01 Phi_0 from degeneracy), not state-of-the-art claims. A 2025 primary source records transmon T1 up to 1.68 ms. The active qubit rates are now computed literally from the declared SI times and angular cavity frequency; the resulting rows are a conservative coherence benchmark, not a record-device prediction. Adding qubit dissipation is evaluated together with cavity loss in the Lindblad model.",
     }
 
     outpath = os.path.join(os.path.dirname(os.path.abspath(__file__)),

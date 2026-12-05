@@ -80,6 +80,9 @@ def configure_style() -> None:
             "xtick.labelsize": 8,
             "ytick.labelsize": 8,
             "savefig.dpi": 300,
+            "pdf.fonttype": 42,
+            "mathtext.fontset": "stix",
+            "ps.fonttype": 42,
         }
     )
 
@@ -108,15 +111,15 @@ def regenerate(data_path: Path, output_dir: Path) -> tuple[Path, Path]:
 
     qfi_axis.plot(periods, qfi, color="C0", linewidth=1.15)
     qfi_axis.set_yscale("symlog", linthresh=10.0)
-    qfi_axis.set_xlabel("Drive periods")
+    qfi_axis.set_xlabel("Drive periods ($t/T$)")
     qfi_axis.set_ylabel(r"QFI ($\times$ coherent baseline)")
     qfi_axis.set_title("(a) QFI")
     qfi_axis.set_xlim(float(periods[0]), float(periods[-1]))
     qfi_axis.axvline(float(periods[np.argmax(qfi)]), color="C3", linestyle=":", linewidth=0.8)
 
     photon_axis.plot(periods, photon_number, color="C1", linewidth=1.15)
-    photon_axis.set_xlabel("Drive periods")
-    photon_axis.set_ylabel(r"Photon number $\langle a^\dagger a \rangle$")
+    photon_axis.set_xlabel("Drive periods ($t/T$)")
+    photon_axis.set_ylabel(r"Photon number $\langle a^\dagger a \rangle$ (photons)")
     photon_axis.set_title("(b) Intracavity photons")
 
     pdf_path = output_dir / "figB_dicke_dce_oscillations.pdf"

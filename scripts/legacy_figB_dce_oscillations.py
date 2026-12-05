@@ -63,7 +63,7 @@ except ImportError:
 import matplotlib.pyplot as plt
 
 with plt.style.context(plt_style):
-    plt.rcParams.update({'font.size': 14, 'axes.labelsize': 16, 'legend.fontsize': 12, 'xtick.labelsize': 14, 'ytick.labelsize': 14})
+    plt.rcParams.update({'font.size': 14, 'axes.labelsize': 16, 'legend.fontsize': 12, 'xtick.labelsize': 14, 'ytick.labelsize': 14, 'pdf.fonttype': 42, 'ps.fonttype': 42})
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 6), sharex=True)
 
     ax1.plot(periods, qfi_fidelity, "C0-", lw=1.2)

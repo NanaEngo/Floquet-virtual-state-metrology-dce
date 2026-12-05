@@ -1,16 +1,16 @@
 \documentclass[11pt,a4paper]{letter}
-\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage[a4paper,margin=1.6cm]{geometry}
 \usepackage{siunitx}
 \usepackage{amssymb}
 \usepackage[colorlinks=true,urlcolor=blue]{hyperref}
-\setlength{\parskip}{4pt plus2pt minus1pt}
+\setlength{\parskip}{2pt plus1pt}
 \address{%
-P. Djorw\'e \\
-Department of Physics, Faculty of Science, University of Ngaoundere, P.O. Box 454, Ngaoundere, Cameroon \\
-Stellenbosch Institute for Advanced Study (STIAS), Stellenbosch 7600, South Africa \\
-\texttt{djorwepp@gmail.com}
+S. G. Nana Engo \\
+Department of Physics, Faculty of Science \\
+University of Yaounde I, P.O. Box 812, Yaounde, Cameroon \\
+\texttt{serge.nana-engo@facsciences-uy1.cm}
 }
-\signature{P. Djorw\'e\\ (on behalf of all authors)}
+\signature{S. G. Nana Engo\\Corresponding author}
 \date{\today}
 
 \begin{document}
@@ -18,17 +18,15 @@ Stellenbosch Institute for Advanced Study (STIAS), Stellenbosch 7600, South Afri
 \begin{letter}{The Editors\\ \textit{PRX Quantum}}
 \opening{Dear Editors,}
 
-We submit our manuscript, ``The Cavity-Loss Barrier to Ultrastrong-Coupling Quantum Metrology,'' for consideration as a Research Article in \textit{PRX Quantum}.
+We submit our manuscript, ``Extraction erases the gain: cavity loss bounds dynamical-Casimir metrology at ultrastrong coupling,'' for consideration as a Research Article in \textit{PRX Quantum}.
 
-\textbf{Context and significance.} Ultrastrongly coupled light--matter systems host dressed ground states with virtual excitations, and a dynamical Casimir (DCE) drive can convert this bound dressing into real, extractable photons. Idealized quantum Fisher information (QFI) values are often quoted for such protocols, but they do not share the same loss sensitivity. The central question we address is whether the DCE-induced conversion of virtual dressing into real, extractable photons preserves the idealized metrological gain at experimentally accessible cavity linewidths, or whether the cavity-loss channel opened by that conversion dominates. The answer is that the loss channel dominates: via Lindblad master-equation simulations we quantify how much of each idealized QFI gain survives realistic cavity loss, and we identify this loss barrier, not the idealized gains, as the operationally decisive result.
+\textbf{The problem.} Ultrastrong light--matter coupling dresses the vacuum with virtual photons that make it a better probe of the coupling than any coherent state. Those photons never leave the cavity, so the gain cannot be read out. A dynamical-Casimir (DCE) drive converts them into real photons that a detector can collect, and large pure-state quantum Fisher information (QFI) values are routinely quoted for such protocols. Whether the gain survives the conversion has not been asked end to end.
 
-\textbf{Main results.} Within a common baseline-relative framework we compute three idealized QFI contributions (upper bounds within their scans): static virtual dressing in the quantum Rabi model ($6.12\times$ at $\eta=1.14$), Floquet DCE amplification (single-qubit peak $\sim\!1.7\times10^{5}\times$ at $\eta=0.150$ on a $16\times14$ fixed-detuning scan grid), and collective Dicke enhancement ($229\times$ static at $N=32$, late-window average $\sim\!1.7\times10^{5}\times$ with DCE at $N_{\mathrm{cav}}=6$). Lindblad simulations collapse the single-qubit DCE QFI to below \qty{1}{\percent} at the physical coplanar-waveguide linewidth $\kappa/2\pi\simeq\qty{248}{\mega\hertz}$. For Dicke+DCE, retention falls from \qty{16.0}{\percent} ($N_{\mathrm{cav}}=6$) to \qty{2.6}{\percent} ($N_{\mathrm{cav}}=24$), reported as a truncation-dependent range. The Markovian retention values carry a \qty{4.8}{\percent}--\qty{24}{\percent} cavity-bath memory uncertainty at the physical linewidth, as quantified by a cavity-mode HEOM cross-check. The multilevel-emitter screen shows that the two-level approximation used for the main-text QFI factors is not validated at the drive amplitudes where those factors are computed; platform-specific safe operating windows exist only at reduced drive ($g_d\le0.06$) with correspondingly reduced enhancement. Supporting checks, numerical convergence, the single-qubit and collective loss calculations, the cavity-channel HEOM cross-check, the multilevel-leakage screen, the finite-size scaling, and the additional model-specific screens are in the Supplemental Information. We make no claim of loss immunity, experimental demonstration, or truncation-converged device performance.
+\textbf{The result.} The conversion is self-limiting: converting the virtual photons of an ultrastrongly coupled probe into real, extractable photons opens the cavity port that removes them, so the retained metrological gain is set by the accumulated cavity loss rather than by the pure-state ceiling. In the driven quantum Rabi model the pure-state QFI reaches $1.7\times10^{5}$ times the coherent baseline, and master-equation dynamics at a \qty{246}{\mega\hertz} linewidth, typical of coplanar-waveguide flux-qubit circuits, retain \qty{0.96}{\percent} of it. In a 32-qubit Dicke model the retained fraction falls to \qty{2.6}{\percent} at the largest photon basis computed. Eighteen lossy configurations from both models collapse onto one empirical law of the accumulated loss $\kappa\tau_{\rm int}$, which halves the retained information at $\kappa\tau_{\rm int}\approx0.13$ and lies below the bare transmissivity of the port, because loss reshapes the state while the drive builds it. Multilevel leakage confines realistic emitters to drives where the gain is 54 to 86 times the coherent baseline, and the paper closes with a four-step decision protocol for driven ultrastrong-coupling sensors.
 
-\textbf{Relevance to \textit{PRX Quantum}.} The result supplies a general operational test for metrological resources in driven light--matter systems: information gains must be evaluated together with whether the information sits in virtual dressing or lossy real excitations. Any protocol extracting information from bound, non-emissive correlations by conversion into real excitations faces the same trade-off, connecting quantum information, quantum optics, nonequilibrium dynamics, and superconducting circuits, with concrete coherence targets for experiments. The work belongs to the journal's scope in quantum metrology and sensing. Its negative-result framing identifies the loss barrier as the operational constraint and points to loss-controlled benchmarks, rather than idealized pure-state gains, as the figure of merit.
+\textbf{Why \textit{PRX Quantum}.} The work changes the figure of merit for a family of proposals: a protocol that converts bound vacuum correlations into radiation must be judged by the information that survives its port, not by its lossless ceiling. The argument rests on the data-processing inequality and on the input--output structure of any lossy interface, so it speaks to readers working with photonic, phononic, magnonic and hybrid probes as well as to circuit-QED experimentalists. It also reconciles three recent results on virtual-state sensing, closed-encoding DCE metrology and scrambling-protected metrology by placing them on one axis of estimand, extraction channel and loss budget.
 
-\textbf{Submission information.} This manuscript has not previously been submitted to an APS journal and is not part of a joint submission. The work is original, unpublished, and is not under consideration elsewhere. All authors have approved the manuscript and agree with its submission to \textit{PRX Quantum}: Juste Deuyekbe, P.~Djorw\'e (corresponding author), A.-H.~Abdel-Aty, A.~Elrashidi, Nsangou Mama, and S.~G.~Nana Engo. We have no recommended or excluded referees to report. The manuscript is accompanied by its Supplemental Information; manuscript sources, deterministic analysis scripts, and the environment specification are publicly archived at \url{https://github.com/NanaEngo/Floquet-virtual-state-metrology-dce}.
-
-Thank you for your consideration.
+\textbf{Submission information.} The manuscript is original, unpublished, and not under consideration elsewhere. Two companion analyses by the same authors are under consideration: ``The resource--invariant gap: a protected Floquet invariant need not protect Wigner negativity'' (submitted to \textit{PRX Quantum}) and ``Forward gain tracks the mean-response share of the Fisher information in non-Hermitian bosonic ladders'' (submitted to \textit{npj Quantum Information}). They share a resource-normalization convention with the present work, address different systems, and report no overlapping result; we will gladly supply both to the editors. The numerical data, simulation scripts and environment specifications are available from the corresponding author on reasonable request. We recommend and exclude no referee. All authors---Juste Deuyekbe, P.~Djorw\'e, Nsangou Mama and S.~G.~Nana Engo (corresponding author)---have approved the manuscript and its submission to \textit{PRX Quantum}.
 
 \closing{Sincerely,}
 

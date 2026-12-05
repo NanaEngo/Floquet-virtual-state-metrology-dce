@@ -126,13 +126,16 @@ def configure_style() -> None:
         plt.style.use("seaborn-v0_8-whitegrid")
     plt.rcParams.update(
         {
-            "font.size": 9,
-            "axes.labelsize": 10,
-            "axes.titlesize": 10,
-            "legend.fontsize": 7.5,
-            "xtick.labelsize": 8,
-            "ytick.labelsize": 8,
+            "font.size": 10.5,
+            "axes.labelsize": 11,
+            "axes.titlesize": 11,
+            "legend.fontsize": 9.5,
+            "xtick.labelsize": 10,
+            "ytick.labelsize": 10,
             "savefig.dpi": 300,
+            "pdf.fonttype": 42,
+            "mathtext.fontset": "stix",
+            "ps.fonttype": 42,
         }
     )
 
@@ -166,7 +169,7 @@ def regenerate(finite_size_path: Path, eta_sweep_path: Path, output_dir: Path) -
     n_axis.plot(sizes[fit_mask], fit_line, linestyle="--", linewidth=1.0, color="C3", label=rf"fit $N^{{\alpha}}$, $\alpha={alpha:.2f}\pm{alpha_err:.2f}$")
     n_axis.set_xscale("log")
     n_axis.set_yscale("log")
-    n_axis.set_xlabel(r"Qubits $N$")
+    n_axis.set_xlabel(r"Qubits $N$ (count)")
     n_axis.set_ylabel(r"QFI ($\times$ coherent baseline)")
     n_axis.set_title("(a) Static QFI vs $N$")
     n_axis.legend(loc="lower right", frameon=False)
@@ -179,12 +182,12 @@ def regenerate(finite_size_path: Path, eta_sweep_path: Path, output_dir: Path) -
         anchor = row["anchor"]
         eta_axis.plot(anchor["eta"], anchor["qfi"], marker="s", markersize=3.5, color=f"C{index}", linestyle="none")
     eta_axis.axvline(0.5, linestyle=":", linewidth=0.9, color="k")
-    eta_axis.text(0.51, 0.04, r"$\eta_c=0.5$", transform=eta_axis.get_xaxis_transform(), fontsize=7.5, rotation=90, va="bottom")
+    eta_axis.text(0.52, 0.97, r"$\eta_c=0.5$", transform=eta_axis.get_xaxis_transform(), fontsize=9.5, va="top")
     eta_axis.set_yscale("log")
-    eta_axis.set_xlabel(r"Coupling $\eta = g_0/\omega_c$")
+    eta_axis.set_xlabel(r"Coupling $\eta = g_0/\omega_c$ (dimensionless)")
     eta_axis.set_ylabel(r"QFI ($\times$ coherent baseline)")
     eta_axis.set_title(r"(b) Static QFI vs $\eta$")
-    eta_axis.legend(loc="upper left", frameon=False)
+    eta_axis.legend(loc="lower right", frameon=False)
 
     pdf_path = output_dir / "figB_dicke_scaling.pdf"
     png_path = output_dir / "figB_dicke_scaling.png"
